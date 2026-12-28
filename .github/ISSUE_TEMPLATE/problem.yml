@@ -1,0 +1,23 @@
+name: "דיווח על שגיאה"
+description: "משהו ב־CARE-X לא עבד, או שיש טעות בתוכן"
+title: "שגיאה: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: "בלי פרטי מטופלים, שמות או כתובות: הדף גלוי לכולם."
+  - type: textarea
+    id: what
+    attributes:
+      label: "מה קרה?"
+      description: "מה עשיתם, מה ציפיתם שיקרה ומה קרה בפועל"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "מכשיר וגרסת מערכת"
+  - type: input
+    id: version
+    attributes:
+      label: "גרסת CARE-X"
