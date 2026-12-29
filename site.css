@@ -48,7 +48,7 @@ nav a[aria-current]{background:var(--card);font-weight:700}
 /* разделы-клапаны */
 .leaf{color:var(--on);background:var(--c)}
 .leaf .in{padding-block:clamp(56px,8vw,110px)}
-.blue-b{--c:var(--blue)}.red-b{--c:var(--red);color:#fff}.orange-b{--c:var(--orange)}.yellow-b{--c:var(--yellow)}
+.blue-b{--c:var(--blue)}.red-b{--c:var(--red);color:#fff}.orange-b{--c:var(--orange)}.yellow-b{--c:var(--yellow)}.plum-b{--c:#4a1f78;color:#fff}.plum-b h3{margin-top:30px}
 .leaf .lead{margin-top:18px}
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,90px);align-items:center}
 .phone{width:min(100%,310px);margin-inline:auto;padding:9px;border-radius:52px;background:#0a0d0c;box-shadow:0 0 0 1.5px #5a6462,0 30px 50px -22px #0009;position:relative}
