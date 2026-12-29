@@ -177,3 +177,11 @@ nav{display:none}
 .covers a:first-child{grid-column:span 2}
 .more{margin-top:28px;font-weight:700;font-size:19px}
 .tab{max-width:900px;margin:32px auto 48px;padding:clamp(7px,1.3vw,13px);border-radius:clamp(16px,2.6vw,30px);background:#0a0d0c;box-shadow:0 0 0 1.5px #5a6462,0 30px 50px -22px #0009}.tab img{width:100%;height:auto;border-radius:clamp(9px,1.5vw,18px)}
+/* другие приложения: устройство ряда общее для всех сайтов (more-apps/shelf.css), цвета свои */
+.ours{padding-block:clamp(56px,8vw,100px)}.ours h2{font-size:clamp(30px,3.6vw,44px)}
+.shelf{--edge:calc(max(0px,(100% - 1200px)/2) + max(5vw,20px));--line:light-dark(#0c131226,#ffffff2b);margin:24px 0 0;padding:6px var(--edge) 22px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shelf li{overflow-wrap:break-word;flex:none;width:212px;display:flex;flex-direction:column;gap:16px;padding:22px 20px 20px;border-radius:24px;background:var(--card);border:1px solid var(--line);scroll-snap-align:start}
+.app{flex:1;display:flex;flex-direction:column;text-decoration:none}.app img{width:96px;height:96px;border-radius:22.4%;box-shadow:0 0 0 1px var(--line);margin-bottom:14px}.app b{font-size:18px;line-height:1.25}.app bdi{white-space:normal}.app span{margin-top:6px;color:var(--soft);font-size:16px;line-height:1.4}.app:hover b{text-decoration:underline}
+.open{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:999px;background:#cc1f30;color:#fff;font-weight:700;text-decoration:none}.open:hover{background:#b01827}
+footer .oursb{display:inline-flex;align-items:center;gap:12px;padding:8px 14px;border-radius:16px;background:#ffffff1f;font-weight:700;text-decoration:none}footer .oursb:hover{background:#ffffff33}
+.oursb span{display:flex}.oursb img{width:30px;height:30px;border-radius:22.5%;box-shadow:0 0 0 2px #1d2423}.oursb img+img{margin-inline-start:-9px}
