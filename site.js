@@ -78,9 +78,14 @@ const menu=document.querySelector('.menu');
 document.addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 
-/* праздники языка и страны посетителя: FestiveKit; в обычный день ничего нет */
+/* праздники языка и страны посетителя: FestiveKit; в обычный день ничего нет. page — что стоит поверх летящего на остальной странице */
 const first=document.querySelector('.hero');
 if(window.Festive&&first){
-const fest=Festive.start({language:'he',hero:first,caps:'.cross .orange,.cross .yellow,.cross .red,.pill',words:'h1,.lead,small',holiday:new URLSearchParams(location.search).get('holiday')||undefined});
-if(fest.holiday){first.classList.add('gar');const all=[document.querySelector('header nav'),menu.querySelector('div')].map(p=>{const b=document.createElement('button');b.type='button';b.className='fest';b.setAttribute('role','switch');b.textContent=fest.label;b.onclick=()=>{fest.toggle();show()};p.append(b);return b});
-const show=()=>all.forEach(b=>b.setAttribute('aria-checked',fest.on));show()}}
+const start=()=>Festive.start({language:'he',hero:first,caps:'.cross .orange,.cross .yellow,.cross .red,.pill',words:'h1,.lead,small',page:'main>section:not(.hero)>.in,.ours>*,footer>.in',holiday:new URLSearchParams(location.search).get('holiday')||undefined});
+let fest=start();
+if(fest.holiday){
+document.querySelector('#beat').addEventListener('pointerdown',e=>e.stopPropagation()); /* метроном החייאה — без конфетти */
+const all=[document.querySelector('header nav'),menu.querySelector('div')].map(p=>{const b=document.createElement('button');b.type='button';b.className='fest';b.setAttribute('role','switch');b.textContent=fest.label;b.onclick=()=>{fest.toggle();show()};p.append(b);return b});
+const show=()=>{document.documentElement.classList.toggle('party',fest.on);all.forEach(b=>b.setAttribute('aria-checked',fest.on))};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{fest.stop();fest=start();show()});
+first.classList.add('gar');show()}}

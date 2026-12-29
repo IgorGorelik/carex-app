@@ -199,3 +199,5 @@ footer .oursb{display:inline-flex;align-items:center;gap:12px;padding:8px 14px;b
 @media(max-width:860px){.hero.gar .in{padding-top:44px}}
 /* Safari мерил надпись запасным шрифтом и переносил её: блок вместо flex */
 .get .soon{display:block;text-align:center;white-space:nowrap}
+/* праздник на всей странице (FestiveKit, page): у разделов не должно быть position и clip-path, иначе их фон закроет летящее */
+.party.move .leaf{animation:none}
