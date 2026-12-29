@@ -72,3 +72,15 @@ const v=i=>document.querySelector(i).value.trim(),text=()=>`מכשיר: ${v('#r-
 const need=()=>{if(v('#r-what'))return true;say.textContent='כתבו קודם מה קרה.';document.querySelector('#r-what').focus();return false};
 rep.addEventListener('submit',e=>{e.preventDefault();if(!need())return;let t=text(),u;do{u=`${rep.dataset.to}?labels=problem&title=${encodeURIComponent('שגיאה ב־CARE-X')}&body=${encodeURIComponent(t)}`;if(u.length<5800)break;t=t.slice(0,-20)}while(t);open(u,'_blank','noopener')});
 cp.addEventListener('click',async()=>{if(!need())return;try{await navigator.clipboard.writeText(text());say.textContent='הדיווח הועתק.'}catch{say.textContent='ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית.'}})}
+
+/* меню закрывается выбором пункта, нажатием мимо и Esc */
+const menu=document.querySelector('.menu');
+document.addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+
+/* праздники языка и страны посетителя: FestiveKit; в обычный день ничего нет */
+const first=document.querySelector('.hero');
+if(window.Festive&&first){
+const fest=Festive.start({language:'he',hero:first,caps:'.cross .orange,.cross .yellow,.cross .red,.pill',words:'h1,.lead,small',holiday:new URLSearchParams(location.search).get('holiday')||undefined});
+if(fest.holiday){first.classList.add('gar');const all=[document.querySelector('header nav'),menu.querySelector('div')].map(p=>{const b=document.createElement('button');b.type='button';b.className='fest';b.setAttribute('role','switch');b.textContent=fest.label;b.onclick=()=>{fest.toggle();show()};p.append(b);return b});
+const show=()=>all.forEach(b=>b.setAttribute('aria-checked',fest.on));show()}}
