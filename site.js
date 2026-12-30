@@ -78,6 +78,23 @@ const menu=document.querySelector('.menu');
 document.addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 
+/* бирка качнётся, и перо выведет имена; движение пера общее с приложением (HelloPen.swift) */
+const sig=document.querySelector('#sig');
+if(sig&&'IntersectionObserver'in window){
+const calm=!document.documentElement.classList.contains('move'),hang=sig.closest('.hang');
+const write=async()=>{const d=await(await fetch('img/us-names.json')).json(),shape=new Path2D(d.outline),ALL=d.strokes.flatMap(o=>o.slice(1).map((b,i)=>[o[i],b])),END=ALL.at(-1)[1][3],DRY=900,B=[35,80,107],WET=B.map(v=>v*.27),SLOW=B.map(v=>v*.7),FAST=B.map(v=>v*1.18);
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),ease=k=>1-(1-Math.min(1,k))**3,c=document.createElement('canvas'),g=c.getContext('2d'),q=Math.max(2,devicePixelRatio||1);
+c.setAttribute('aria-hidden','true');c.width=Math.round(sig.clientWidth*q);c.height=Math.round(c.width*d.height/d.width);sig.append(c);sig.classList.add('pen');
+const z=c.width/d.width,dry=document.createElement('canvas');dry.width=c.width;dry.height=c.height;const o=dry.getContext('2d');g.scale(z,z);o.scale(z,z);let done=0;
+const seg=(g,[a,b],t)=>{const age=t-a[3],f=Math.min(1,age/Math.max(1,b[3]-a[3])),x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,R=b[2]*(.8+.3*ease(age/120))+.25,dx=x-a[0],dy=y-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*R,ny=dx/l*R;
+g.fillStyle=`rgb(${mix(WET,mix(SLOW,FAST,Math.min(1,b[4]*1.25)),ease(age/DRY))})`;for(const[u,v]of[[a[0],a[1]],[x,y]]){g.beginPath();g.arc(u,v,R,0,7);g.fill()}
+g.beginPath();g.moveTo(a[0]+nx,a[1]+ny);g.lineTo(x+nx,y+ny);g.lineTo(x-nx,y-ny);g.lineTo(a[0]-nx,a[1]-ny);g.fill()};
+const draw=t=>{g.clearRect(0,0,d.width,d.height);while(done<ALL.length&&t-ALL[done][1][3]>DRY)seg(o,ALL[done++],t);g.save();g.clip(shape);
+if(t>END){g.globalAlpha=Math.min(1,(t-END)/400);g.fillStyle=`rgb(${B})`;g.fill(shape);g.globalAlpha=1}
+g.drawImage(dry,0,0,d.width,d.height);for(let i=done;i<ALL.length&&ALL[i][0][3]<=t;i++)seg(g,ALL[i],t);g.restore()};
+if(calm)return draw(1e6);const t0=performance.now(),go=n=>{const t=Math.max(0,n-t0);draw(t);if(t<END+DRY+500)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const see=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;see.disconnect();if(!calm)hang.classList.add('drop');setTimeout(()=>write().catch(()=>{}),calm?0:900)},{threshold:.35});see.observe(sig.closest('.tag'))}
+
 /* праздники языка и страны посетителя: FestiveKit; в обычный день ничего нет. page — что стоит поверх летящего на остальной странице */
 const first=document.querySelector('.hero');
 if(window.Festive&&first){

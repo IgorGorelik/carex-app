@@ -201,3 +201,22 @@ footer .oursb{display:inline-flex;align-items:center;gap:12px;padding:8px 14px;b
 .get .soon{display:block;text-align:center;white-space:nowrap}
 /* праздник на всей странице (FestiveKit, page): у разделов не должно быть position и clip-path, иначе их фон закроет летящее */
 .party.move .leaf{animation:none}
+/* מי אנחנו: бирка пострадавшего из приложения (Shared/UI/HelloTag.swift). Бумага светлая и в тёмной теме */
+@font-face{font-family:Gveret;font-display:swap;src:url(fonts/gveret.ttf)}
+.us{background:light-dark(#dfe7e4,#131c1a);overflow:clip}.us .in{padding-bottom:clamp(56px,8vw,100px)}
+.hang{max-width:920px;margin-inline:auto;padding-top:clamp(92px,11vw,130px);position:relative;transform-origin:50% 0}
+.cord{position:absolute;top:-60px;left:50%;width:12px;height:calc(clamp(92px,11vw,130px) + 88px);margin-left:-6px;border-radius:6px;background:repeating-linear-gradient(135deg,#efe6cf 0 6px,#b9ad8d 6px 8px);box-shadow:0 0 0 1px #8d8268;z-index:1}
+.tag{--cut:clamp(40px,7vw,64px);position:relative;color:#1c2b33;padding:74px clamp(20px,4vw,44px) 44px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3.4vw,40px);align-items:center;background:linear-gradient(#fffaf0,#f6ead0 60%,#efdfbe);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% 54px,100% 100%,0 100%,0 54px)}
+.tag::before{content:"";position:absolute;top:18px;left:50%;width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:8px solid #b3202c;border-radius:50%;background:#5b4b2a}
+.sort{position:absolute;inset:auto 0 9px;height:12px;background:linear-gradient(90deg,#1b1d1f 25%,#17784b 0 50%,#e0a51a 0 75%,#c92a36 0)}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faces figure{margin:0;text-align:center;rotate:-3deg}.faces figure+figure{rotate:2.5deg;translate:0 8px}
+.faces img{display:block;width:100%;height:auto;border-radius:4px;mix-blend-mode:multiply}
+.faces figcaption,.say-us>p,.say-us h2,.sig{font-family:Gveret,Rubik,"Arial Hebrew",Arial,sans-serif;font-weight:400}
+.faces figcaption{margin-top:6px;font-size:23px;line-height:1.3;color:#4a5b63}
+.say-us h2{font-size:clamp(52px,6vw,68px);letter-spacing:0;color:#b3202c}.say-us>p{margin-top:8px;font-size:24px;line-height:1.42;max-width:none}
+.end{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:20px}
+.end a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:2px solid #b3202c80;border-radius:14px;color:#8d1a24;font-weight:700;text-decoration:none}.end a:hover{background:#b3202c14}
+.sig{position:relative;width:min(210px,100%);aspect-ratio:400/84.6;font-size:34px;line-height:1.3;color:#23506b;white-space:nowrap}.sig canvas{position:absolute;inset:0;width:100%;height:100%}.sig.pen span{opacity:0}
+.hang.drop{animation:sway 2.2s ease-in-out}
+@keyframes sway{0%{transform:translateY(-70px) rotate(5deg)}26%{transform:rotate(-3.4deg)}46%{transform:rotate(2deg)}66%{transform:rotate(-1.1deg)}84%{transform:rotate(.5deg)}100%{transform:none}}
+@media(max-width:760px){.tag{grid-template-columns:minmax(0,1fr)}.faces{max-width:320px;width:100%;margin-inline:auto}.say-us>p{font-size:23px}.sig{order:-1;margin-inline-start:auto}.end a{width:100%}}
